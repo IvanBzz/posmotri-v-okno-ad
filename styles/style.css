@@ -1,51 +1,948 @@
+/* Обновлённый style.css — основной UI
+   Прелоадер и ошибки вынесены в отдельные файлы (preloader.css, error.css)
+*/
+
+:root {
+  --bg: #1b1919;
+  --muted: #bfbfbf;
+  --accent: #ffffff;
+  --accent-2: #545050;
+  --glass: rgba(255, 255, 255, 0.06);
+  --radius: 14px;
+  --max-width: 1200px;
+}
+
 *,
-*::before,
-*::after {
+:after,
+:before {
   box-sizing: border-box;
 }
-
-html {
-  block-size: 100%;
+html,
+body {
+  height: 100%;
 }
-
-.page {
-  inline-size: 1200px;
-  block-size: 100%;
-  margin: auto;
-  color: #fff;
-  font-family: 'Fira Sans Condensed', sans-serif;
-  font-size: 18px;
-  background-color: #1b1919;
-}
-
-h1,
-h2,
-h3,
-h4,
-p,
-ul,
-ol,
-li,
-blockquote,
-fieldset {
+body {
   margin: 0;
-  padding: 0;
+  font-family: "Fira Sans Condensed", sans-serif;
+  color: var(--accent);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
 }
 
-ul,
-ol {
+/* Page container */
+.page {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 32px 24px;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Основной контент */
+.content {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 420px;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Левая колонка */
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.result__video-container {
+  width: 100%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.45));
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.result__video {
+  display: block;
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+  background: #000;
+}
+
+/* Поисковая форма */
+.search-form {
+  display: flex;
+  flex-direction: row;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-form__fieldset {
+  background: var(--glass);
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  min-width: 220px;
+  flex: 1 1 220px;
+}
+
+.search-form__fieldset-title {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.search-form__label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-form__textfield {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--accent);
+  font-size: 16px;
+  padding: 8px 4px;
+}
+
+/* Кастомные чекбоксы */
+.search-form__checkbox-list {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.search-form__label-text {
+  font-size: 15px;
+}
+.search-form__pseudo-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+  position: relative;
+  background: transparent;
+  transition: all 0.18s ease;
+}
+.search-form__checkbox:checked + .search-form__pseudo-checkbox,
+.search-form__checkbox:focus + .search-form__pseudo-checkbox {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+  border-color: transparent;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5) inset;
+}
+
+/* Кнопки */
+.button {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.search-form__submit-button {
+  min-width: 140px;
+}
+
+/* Правая колонка */
+.content__details {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 4px;
+}
+
+.title {
+  font-family: "Oswald-Bold", sans-serif;
+  font-size: 56px;
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+  margin: 0;
+}
+.content__accent {
+  color: var(--accent-2);
+  -webkit-text-stroke: 0;
+}
+
+.content__list-container {
+  background: transparent;
+  border-radius: 12px;
+  padding: 8px;
+}
+.content__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 420px;
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.content__list-item {
   list-style: none;
+}
+.content__card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.content__video-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.content__video-card-thumbnail {
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.content__video-card-title {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+.content__video-card-description {
+  font-size: 13px;
+  color: var(--muted);
+  max-width: 230px;
 }
 
 /* Кастомный скроллбар */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
+.content__list::-webkit-scrollbar {
+  width: 8px;
+}
+.content__list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: rgb(217 217 217 / 10%);
+/* Адаптив */
+@media (max-width: 1000px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+  .result__video {
+    height: 300px;
+  }
+  .title {
+    font-size: 44px;
+  }
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #D9D9D9;
+@media (max-width: 520px) {
+  .page {
+    padding: 18px;
+  }
+  .result__video {
+    height: 200px;
+  }
+  .title {
+    font-size: 36px;
+  }
+  .search-form__fieldset {
+    min-width: 100%;
+    flex: 1 1 100%;
+  }
+  .search-form {
+    gap: 12px;
+  }
+}
+
+.element {
+  background-color: #1b1919;
+  width: 100%;
+  min-width: 1200px;
+  min-height: 1628px;
+  position: relative;
+}
+
+.element .search-results {
+  flex-direction: column;
+  width: 390px;
+  align-items: center;
+  gap: 30px;
+  top: 969px;
+  left: 86px;
+  display: flex;
+  position: absolute;
+}
+
+.element .card-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.element .tbilisi {
+  display: flex;
+  align-items: center;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.element .description {
+  display: flex;
+  flex-direction: column;
+  width: 196px;
+  height: 103px;
+  align-items: flex-start;
+  gap: 6px;
+  position: relative;
+}
+
+.element .text-wrapper {
+  position: relative;
+  align-self: stretch;
+  margin-top: -1px;
+  font-family: "Oswald", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: 30px;
+}
+
+.element .div {
+  position: relative;
+  align-self: stretch;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: 16.2px;
+}
+
+.element .preview {
+  position: relative;
+  width: 194px;
+  height: 103px;
+  object-fit: cover;
+}
+
+.element .button {
+  all: unset;
+  box-sizing: border-box;
+  align-self: stretch;
+  width: 100%;
+  display: flex;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  border: 1px solid;
+  border-color: #ffffff;
+}
+
+.element .text-wrapper-2 {
+  position: relative;
+  width: fit-content;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.element .input-with-data {
+  position: absolute;
+  top: 754px;
+  left: 88px;
+  width: 594px;
+  height: 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.element .text-wrapper-3 {
+  width: 255px;
+  height: 44px;
+  font-family: "Oswald", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.element .search-form {
+  width: 592px;
+  display: flex;
+}
+
+.element .city {
+  display: inline-flex;
+  width: 225px;
+  height: 54px;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.element .label {
+  position: relative;
+  width: 51.4px;
+  margin-top: -1px;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.element .input {
+  display: flex;
+  width: 225px;
+  height: 27px;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-color: #ffffff;
+}
+
+.element .text-wrapper-4 {
+  position: relative;
+  width: fit-content;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.element .focus {
+  position: absolute;
+  top: 601px;
+  left: 84px;
+  width: 1031px;
+  height: 114px;
+}
+
+.element .tbilisi-2 {
+  top: 7px;
+  left: 638px;
+  display: flex;
+  width: 390px;
+  align-items: center;
+  position: absolute;
+}
+
+.element .rectangle {
+  position: absolute;
+  top: 6px;
+  left: 637px;
+  width: 392px;
+  height: 105px;
+  border: 1px solid;
+  border-color: #ffffff;
+}
+
+.element .search-form-2 {
+  position: absolute;
+  top: 58px;
+  left: 2px;
+  height: 54px;
+  gap: 40px;
+  width: 592px;
+  display: flex;
+}
+
+.element .text-wrapper-5 {
+  position: relative;
+  width: fit-content;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 400;
+  color: #ffffffb2;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.element .time {
+  display: inline-flex;
+  width: 93px;
+  height: 49px;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.element .text-wrapper-6 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.element .group {
+  position: relative;
+  width: 59px;
+  height: 22px;
+}
+
+.element .option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+}
+
+.element .rectangle-2 {
+  position: relative;
+  width: 19px;
+  height: 19px;
+  border: 1px solid;
+  border-color: #ffffff;
+}
+
+.element .div-wrapper {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  margin-top: 20px;
+  width: 194px;
+  height: 34px;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid;
+  border-color: #ffffff;
+}
+
+.element .rectangle-3 {
+  position: absolute;
+  top: 83px;
+  left: 0;
+  width: 229px;
+  height: 31px;
+  border: 1px solid;
+  border-color: #ffffff;
+}
+
+.element .rectangle-4 {
+  position: absolute;
+  top: 76px;
+  left: 398px;
+  width: 198px;
+  height: 38px;
+  border: 1px solid;
+  border-color: #ffffff;
+}
+
+.element .rectangle-5 {
+  position: absolute;
+  top: 84px;
+  left: 265px;
+  width: 62px;
+  height: 23px;
+  border: 1px solid;
+  border-color: #ffffff;
+}
+
+.element .focus-visible {
+  position: absolute;
+  top: 0;
+  left: 2px;
+  font-family: "Oswald", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.element .hover {
+  position: absolute;
+  top: 429px;
+  left: 86px;
+  width: 1028px;
+  height: 133px;
+}
+
+.element .tbilisi-3 {
+  top: 9px;
+  left: 636px;
+  display: flex;
+  width: 390px;
+  align-items: center;
+  position: absolute;
+}
+
+.element .text-wrapper-7 {
+  position: relative;
+  align-self: stretch;
+  margin-top: -1px;
+  font-family: "Oswald", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: 30px;
+  text-decoration: underline;
+}
+
+.element .p {
+  position: relative;
+  align-self: stretch;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: 16.2px;
+  text-decoration: underline;
+}
+
+.element .search-form-3 {
+  top: 58px;
+  left: 0;
+  width: 592px;
+  height: 54px;
+  gap: 40px;
+  display: flex;
+  position: absolute;
+}
+
+.element .text-wrapper-8 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: normal;
+  text-decoration: underline;
+}
+
+.element .text-wrapper-9 {
+  position: relative;
+  width: fit-content;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 18px;
+  text-align: center;
+  letter-spacing: 0;
+  line-height: normal;
+  text-decoration: underline;
+}
+
+.element .text-wrapper-10 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: "Oswald", Helvetica;
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 30px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.element .cursors {
+  position: absolute;
+  top: 90px;
+  left: 217px;
+  width: 641px;
+  height: 43px;
+}
+
+.element .active {
+  position: absolute;
+  top: 257px;
+  left: 86px;
+  width: 1028px;
+  height: 112px;
+}
+
+.element .tbilisi-4 {
+  top: 9px;
+  left: 636px;
+  background-color: #545050;
+  display: flex;
+  width: 390px;
+  align-items: center;
+  position: absolute;
+}
+
+.element .input-2 {
+  display: flex;
+  width: 225px;
+  height: 27px;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  border: 1px solid;
+  border-color: #ffffff;
+}
+
+.element .rectangle-6 {
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  background-color: #ffffff;
+}
+
+.element .button-2 {
+  all: unset;
+  box-sizing: border-box;
+  margin-top: 20px;
+  width: 194px;
+  background-color: #545050;
+  display: flex;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  border: 1px solid;
+  border-color: #ffffff;
+}
+
+.element .default {
+  position: absolute;
+  top: 85px;
+  left: 86px;
+  width: 1028px;
+  height: 112px;
+}
+
+.element .scrollbar {
+  position: absolute;
+  top: 969px;
+  left: 479px;
+  width: 3px;
+  height: 298px;
+  display: flex;
+  background-color: #d9d9d91a;
+}
+
+.element .rectangle-7 {
+  width: 3px;
+  height: 82px;
+  background-color: #d9d9d9;
+}
+/* Original CSS code should be injected here */
+
+.element .input {
+  display: flex;
+  width: 225px;
+  height: 27px;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  border-top-width: 1px;
+  border-top-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-color: #ffffff;
+  background: transparent;
+  padding: 0;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 400;
+  color: #ffffff;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.element .input::placeholder {
+  color: #ffffffb2;
+}
+
+.element .input:focus {
+  outline: none;
+  border: 1px solid #ffffff;
+}
+
+.element .input-2 {
+  display: flex;
+  width: 225px;
+  height: 27px;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  border: 1px solid;
+  border-color: #ffffff;
+  background: transparent;
+  padding: 0;
+  font-family: "Fira Sans Condensed", Helvetica;
+  font-weight: 400;
+  color: #ffffffb2;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: normal;
+}
+
+.element .input-2::placeholder {
+  color: #ffffffb2;
+}
+
+.element .rectangle-2 {
+  position: relative;
+  width: 19px;
+  height: 19px;
+  border: 1px solid;
+  border-color: #ffffff;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  margin: 0;
+  cursor: pointer;
+}
+
+.element .rectangle-2:checked {
+  background-color: transparent;
+}
+
+.element .rectangle-2:focus {
+  outline: 1px solid #ffffff;
+  outline-offset: 1px;
+}
+
+.element .time {
+  display: inline-flex;
+  width: 93px;
+  height: 49px;
+  position: relative;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.element .time legend {
+  padding: 0;
+}
+
+.element .option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+}
+
+.element .option label {
+  cursor: pointer;
+}
+
+.element .button:hover,
+.element .div-wrapper:hover,
+.element .button-2:hover {
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.element .button:active,
+.element .div-wrapper:active,
+.element .button-2:active {
+  background-color: #545050;
+}
+
+.element .button:focus-visible,
+.element .div-wrapper:focus-visible,
+.element .button-2:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 1px;
+}
+
+.element .card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.element .tbilisi,
+.element .tbilisi-2,
+.element .tbilisi-3,
+.element .tbilisi-4 {
+  cursor: pointer;
+}
+
+.element .tbilisi:hover .text-wrapper,
+.element .tbilisi:hover .div,
+.element .tbilisi-3:hover .text-wrapper-7,
+.element .tbilisi-3:hover .p {
+  text-decoration: underline;
+}
+
+.element .tbilisi-4:active {
+  background-color: #545050;
+}
+
+.element .rectangle-6 {
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  background-color: #ffffff;
+  pointer-events: none;
 }
